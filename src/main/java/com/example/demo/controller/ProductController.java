@@ -10,7 +10,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
 
 @Controller
 @RequestMapping("/products")
@@ -20,90 +21,80 @@ public class ProductController {
     private ProductService productService;
 
     @Autowired
-    private CategoryService CategoryService;
+    private CategoryService categoryService;  // ← chữ thường
 
-    // ====== LIST ======
     @GetMapping
     public String index(Model model) {
         model.addAttribute("listproduct", productService.getAll());
         return "product/products";
     }
 
-    // ====== CREATE ======
     @GetMapping("/create")
     public String create(Model model) {
         model.addAttribute("product", new Product());
-        model.addAttribute("categories", CategoryService.getAll());
+        model.addAttribute("categories", categoryService.getAll());
         return "product/create";
     }
 
     @PostMapping("/create")
     public String create(
-            @Valid @ModelAttribute("product") Product newProduct,
-            BindingResult result,
-            @RequestParam("category.id") int categoryId,
-            @RequestParam("imageProduct") MultipartFile imageProduct,
-            Model model) {
+        @Valid @ModelAttribute("product") Product newProduct,
+        BindingResult result,
+        @RequestParam("category.id") int categoryId,
+        Model model) {
 
         if (result.hasErrors()) {
-            model.addAttribute("categories", CategoryService.getAll());
+            model.addAttribute("categories", categoryService.getAll());
             return "product/create";
         }
 
-        // Xử lý ảnh
-        productService.updateImage(newProduct, imageProduct);
-
-        // Set category
-        Category selectedCategory = CategoryService.get(categoryId);
+        Category selectedCategory = categoryService.get(categoryId);
         newProduct.setCategory(selectedCategory);
-
         productService.add(newProduct);
         return "redirect:/products";
     }
 
-    // ====== EDIT ======
     @GetMapping("/edit/{id}")
     public String edit(@PathVariable int id, Model model) {
         Product find = productService.get(id);
-        if (find == null) {
-            return "error/404";
-        }
+        if (find == null) return "error/404";
         model.addAttribute("product", find);
-        model.addAttribute("categories", CategoryService.getAll());
+        model.addAttribute("categories", categoryService.getAll());
         return "product/edit";
     }
 
     @PostMapping("/edit")
     public String edit(
-            @Valid @ModelAttribute("product") Product editProduct,
-            BindingResult result,
-            @RequestParam("imageProduct") MultipartFile imageProduct,
-            Model model) {
+        @Valid @ModelAttribute("product") Product editProduct,
+        BindingResult result,
+        Model model) {
 
-        if (result.hasErrors()) {
-            model.addAttribute("categories", CategoryService.getAll());
-            return "product/edit";
-        }
-
-        // Xử lý ảnh nếu có upload mới
-        if (imageProduct != null && !imageProduct.isEmpty()) {
-            productService.updateImage(editProduct, imageProduct);
-        }
-
-        // Set category
-        if (editProduct.getCategory() != null) {
-            Category cat = CategoryService.get(editProduct.getCategory().getId());
-            editProduct.setCategory(cat);
-        }
-
-        productService.update(editProduct);
-        return "redirect:/products";
+    if (result.hasErrors()) {
+        model.addAttribute("categories", categoryService.getAll());
+        return "product/edit";
     }
 
-    // ====== DELETE ======
+    if (editProduct.getCategory() != null) {
+        Category cat = categoryService.get(editProduct.getCategory().getId());
+        editProduct.setCategory(cat);
+    }
+
+    productService.update(editProduct);
+    return "redirect:/products";
+    }
+
     @PostMapping("/delete/{id}")
     public String delete(@PathVariable int id) {
         productService.delete(id);
         return "redirect:/products";
     }
+    @PostMapping("/save")
+public String saveProduct(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model model) {
+    if (bindingResult.hasErrors()) {
+        model.addAttribute("categories", categoryService.getAll());
+        return "product/add"; 
+    }
+    productService.add(product);
+    return "redirect:/products";
+}
 }

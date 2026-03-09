@@ -14,10 +14,9 @@
         <div class="card-body p-4">
             <h5 class="card-title mb-4">Thêm sản phẩm mới</h5>
 
-            <form th:action="@{/products/create}" th:object="${product}"
-                  method="post" enctype="multipart/form-data">
+            <form th:action="@{/products/save}" th:object="${product}"
+                  method="post">
 
-                <!-- Name -->
                 <div class="mb-3">
                     <label for="name" class="form-label">Name</label>
                     <input type="text" class="form-control" id="name"
@@ -27,7 +26,6 @@
                          th:errors="*{name}"></div>
                 </div>
 
-                <!-- Price -->
                 <div class="mb-3">
                     <label for="price" class="form-label">Price</label>
                     <input type="number" class="form-control" id="price"
@@ -37,17 +35,16 @@
                          th:errors="*{price}"></div>
                 </div>
 
-                <!-- Image -->
                 <div class="mb-3">
-                    <label for="imageProduct" class="form-label">Image</label>
-                    <input type="file" class="form-control" id="imageProduct"
-                           name="imageProduct" accept="image/png,image/jpeg,image/jpg"/>
+                    <label>Image URL</label>
+                    <input type="text" class="form-control" 
+                        th:field="*{image}" 
+                        placeholder="https://example.com/image.jpg">
                     <div class="alert alert-warning py-1 px-2 mt-1 small"
                          th:if="${#fields.hasErrors('image')}"
                          th:errors="*{image}"></div>
                 </div>
 
-                <!-- Category -->
                 <div class="mb-4">
                     <label for="category" class="form-label">Category</label>
                     <select th:field="*{category.id}" class="form-select"

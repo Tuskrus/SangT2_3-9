@@ -1,26 +1,21 @@
 package com.example.demo.service;
 
 import com.example.demo.model.Category;
+import com.example.demo.repository.CategoryRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import java.util.Arrays;
 import java.util.List;
 
 @Service
 public class CategoryService {
-    private final List<Category> categories = Arrays.asList(
-            new Category(1, "Điện thoại"),
-            new Category(2, "Laptop")
-    );
+    @Autowired
+    private CategoryRepository categoryRepository;
 
     public List<Category> getAll() {
-        return categories;
+        return categoryRepository.findAll();
     }
 
     public Category get(int id) {
-        return categories.stream()
-                .filter(c -> c.getId() == id)
-                .findFirst()
-                .orElse(null);
+        return categoryRepository.findById(id).orElse(null);
     }
 }

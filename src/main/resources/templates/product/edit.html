@@ -50,7 +50,7 @@
                 </div>
 
                 <!-- Upload new image -->
-                <div class="mb-3">
+                <!-- <div class="mb-3">
                     <label for="imageProduct" class="form-label">
                         Image mới
                         <span class="text-muted fw-normal">(để trống nếu không đổi)</span>
@@ -58,8 +58,14 @@
                     <input type="file" class="form-control" id="imageProduct"
                            name="imageProduct" accept="image/png,image/jpeg,image/jpg"/>
                     <input type="hidden" th:field="*{image}"/>
+                </div> -->
+                
+                <div class="mb-3">
+                    <label>Image URL</label>
+                    <input type="text" class="form-control" 
+                        th:field="*{image}" 
+                        placeholder="https://example.com/image.jpg">
                 </div>
-
                 <!-- Category -->
                 <div class="mb-4">
                     <label for="category" class="form-label">Category</label>

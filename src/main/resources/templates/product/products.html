@@ -33,10 +33,10 @@
                 <td th:text="${product.price}"></td>
                 <td>
                     <img th:if="${product.image != null and !#strings.isEmpty(product.image)}"
-                         th:src="@{/images/} + ${product.image}"
-                         height="80" width="110"
-                         style="object-fit:cover; border-radius:6px;"
-                         alt="Product Image"/>
+                        th:src="${product.image}"
+                        height="80" width="110"
+                        style="object-fit:cover; border-radius:6px;"
+                        alt="Product Image"/>
                     <span th:if="${product.image == null or #strings.isEmpty(product.image)}"
                           class="text-muted small">-</span>
                 </td>
